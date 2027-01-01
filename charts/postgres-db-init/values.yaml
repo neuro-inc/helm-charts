@@ -6,6 +6,8 @@ imagePullSecrets: []
 
 hook: pre-install,pre-upgrade
 hookWeight: -1
+initDbRetries: 2
+initDbRetryDelaySeconds: 10
 
 extensions: []
 
