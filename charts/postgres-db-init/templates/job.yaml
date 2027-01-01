@@ -24,7 +24,22 @@ spec:
       {{- end }}
         - name: init-db
           image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
-          command: [/var/lib/postgres_db_init/init_db.sh]
+          command:
+            - bash
+            - -c
+            - |
+              attempts={{ add (int .Values.initDbRetries) 1 }}
+              delay={{ int .Values.initDbRetryDelaySeconds }}
+              exit_code=1
+              for ((attempt=1; attempt<=attempts; attempt++)); do
+                /var/lib/postgres_db_init/init_db.sh && exit 0
+                exit_code=$?
+                if ((attempt < attempts)); then
+                  echo "init_db.sh failed, attempt $attempt of $attempts, next attempt in $delay s" >&2
+                  sleep "$delay"
+                fi
+              done
+              exit "$exit_code"
           volumeMounts:
             - name: postgres-db-init
               mountPath: /var/lib/postgres_db_init

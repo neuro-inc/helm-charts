@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "initDbRetries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "initDbRetryDelaySeconds": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3600
+    }
+  }
+}
